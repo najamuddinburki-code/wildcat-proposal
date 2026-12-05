@@ -14,7 +14,7 @@
 
   document.querySelector("[data-bar]").innerHTML = `
     <div class="bar-in">
-      <a class="brand" href="${SITE}/"><img src="${SITE}/wp-content/uploads/2026/03/wga-logo.png" alt="Wildcat Golf Academy" width="174" height="26"></a>
+      <a class="brand" href="${SITE}/"><img src="img/wga-logo.webp" alt="Wildcat Golf Academy" width="174" height="26"></a>
       <nav class="nav" aria-label="Main">${links.map(([t, h]) => `<a href="${SITE}${h}">${t}</a>`).join("")}</nav>
       <button class="btn" data-register>Register</button>
       <button class="menu-btn" aria-label="Open menu" data-open-menu><span></span><span></span><span></span></button>
@@ -23,7 +23,7 @@
   const menu = document.createElement("div");
   menu.className = "sheet-menu";
   menu.innerHTML = `
-    <div class="top"><img src="${SITE}/wp-content/uploads/2026/03/wga-logo.png" alt="" style="height:22px;width:auto">
+    <div class="top"><img src="img/wga-logo.webp" alt="" style="height:22px;width:auto">
       <button class="close" aria-label="Close menu" data-close-menu>×</button></div>
     ${links.map(([t, h]) => `<a class="item" href="${SITE}${h}">${t}</a>`).join("")}
     <button class="btn big" data-register>Register for a program</button>`;
@@ -77,5 +77,5 @@
   };
 
   window.WGA.logos = Array.from({ length: 33 }, (_, i) =>
-    `${SITE}/wp-content/uploads/2026/04/widlcat-logos-${String(i + 1).padStart(2, "0")}.png`);
+    `img/logos/widlcat-logos-${String(i + 1).padStart(2, "0")}.webp`);
 })();
