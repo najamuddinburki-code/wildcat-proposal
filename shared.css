@@ -1,0 +1,76 @@
+:root {
+  --purple: #4E2A84;
+  --purple-deep: #3a1f63;
+  --ink: #231F20;
+  --ink-2: #4a4548;
+  --paper: #ffffff;
+  --quiet: #F3F2F5;
+  --line: #e2dfe6;
+  --head: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --text: "Inter", system-ui, sans-serif;
+  --fast: .2s;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --edge: 24px;
+}
+@media (min-width: 900px) { :root { --edge: 56px; } }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--text); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+
+/* Header */
+.bar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar-in { display: flex; align-items: center; gap: 24px; height: 64px; padding: 0 var(--edge); }
+.brand img { height: 26px; width: auto; }
+.nav { display: none; gap: 26px; margin-left: auto; font: 500 15px/1 var(--text); }
+.nav a { text-decoration: none; color: var(--ink); transition: color var(--fast); }
+.nav a:hover { color: var(--purple); }
+.bar .btn { margin-left: auto; }
+.menu-btn { width: 44px; height: 44px; border: 0; background: none; padding: 10px; cursor: pointer; }
+.menu-btn span { display: block; height: 2px; background: var(--ink); margin: 6px 0; }
+@media (min-width: 1100px) {
+  .nav { display: flex; }
+  .bar .btn { margin-left: 8px; }
+  .menu-btn { display: none; }
+}
+@media (max-width: 420px) { .brand img { height: 20px; } .bar .btn { padding: 0 14px; font-size: 15px; } }
+
+/* Button: one shape everywhere */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 20px;
+  border: 0; border-radius: 4px; background: var(--purple); color: #fff; font: 600 16px/1 var(--text); text-decoration: none;
+  cursor: pointer; transition: background var(--fast), transform var(--fast); }
+.btn:hover { background: var(--purple-deep); }
+.btn:active { transform: translateY(1px); }
+.btn.big { min-height: 54px; padding: 0 28px; font-size: 17px; }
+.btn.light { background: #fff; color: var(--purple); }
+.btn.light:hover { background: var(--quiet); }
+.btn svg { width: 16px; height: 16px; }
+
+/* Phone menu */
+.sheet-menu { position: fixed; inset: 0; z-index: 40; background: var(--paper); padding: 16px var(--edge) 32px; display: none; flex-direction: column; }
+.sheet-menu.open { display: flex; }
+.sheet-menu .top { display: flex; justify-content: space-between; align-items: center; height: 48px; margin-bottom: 16px; }
+.sheet-menu a.item { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); font: 600 30px/1 var(--head); text-decoration: none; }
+.sheet-menu .btn { margin-top: 24px; }
+.close { width: 44px; height: 44px; border: 0; background: none; font: 400 30px/1 var(--text); cursor: pointer; }
+
+/* Register choice */
+dialog.choose { border: 0; border-radius: 4px; padding: 0; width: min(560px, calc(100% - 32px)); color: var(--ink); }
+dialog.choose::backdrop { background: rgb(20 10 35 / .6); }
+.choose-in { padding: 28px 24px 24px; }
+.choose h2 { margin: 0 0 4px; font: 600 34px/1.05 var(--head); }
+.choose .sub { margin: 0 0 20px; color: var(--ink-2); font-size: 15px; }
+.path { display: block; padding: 18px 0; border-top: 1px solid var(--line); }
+.path h3 { margin: 0 0 4px; font: 600 24px/1.1 var(--head); color: var(--purple); }
+.path p { margin: 0 0 12px; font-size: 15px; color: var(--ink-2); }
+.path .tag { display: inline-block; margin-left: 8px; padding: 2px 6px; border-radius: 4px; background: var(--quiet); color: var(--ink); font: 600 12px/1.4 var(--text); vertical-align: middle; }
+.choose .foot { margin: 8px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
+.choose .x { position: absolute; top: 8px; right: 8px; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
