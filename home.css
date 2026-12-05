@@ -259,3 +259,35 @@ dialog.vid[open] { overflow: visible; }
   .mini { grid-template-columns: 64px 1fr; gap: 14px; }
   .mini img { width: 64px; height: 75px; }
 }
+
+/* Proposal only: speed comparison */
+.speed { background: var(--quiet); color: var(--ink); padding: var(--gap-l) var(--edge); display: grid; gap: var(--gap-m); border-top: 1px solid var(--line); }
+.speed-head { max-width: 62ch; }
+.speed-kicker { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+.speed h2 { margin: 0 0 20px; font: 600 clamp(40px, 5.4vw, 76px)/.95 var(--head); text-wrap: balance; }
+.speed-head p:last-child { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+.speed h3 { margin: 0 0 6px; font: 600 clamp(28px, 2.6vw, 36px)/1 var(--head); }
+.speed-cond { margin: 0 0 24px; font-size: 15px; color: var(--ink-2); }
+.speed-rows { display: grid; gap: 28px; }
+.srow { display: grid; gap: 8px; }
+.sname { margin: 0 0 2px; font-weight: 600; font-size: 16px; }
+.sname small { font-weight: 400; color: var(--ink-2); font-size: 14px; }
+.sbar { display: grid; grid-template-columns: 96px 1fr 88px; align-items: center; gap: 12px; min-height: 30px; font-size: 14px; color: var(--ink-2); }
+.sbar::before { content: ""; grid-column: 2; grid-row: 1; height: 22px; width: var(--w); min-width: 4px; border-radius: 4px; transform-origin: left; }
+.sbar span { grid-column: 1; grid-row: 1; }
+.sbar b { grid-column: 3; grid-row: 1; text-align: right; color: var(--ink); }
+.sbar.old::before { background: #d8d4dd; }
+.sbar.new::before { background: var(--purple); }
+.sbar b { font: 600 22px/1 var(--head); white-space: nowrap; }
+.sbar.new span { color: var(--ink); font-weight: 600; }
+.speed-notes { max-width: 62ch; }
+.speed-notes ul { margin: 12px 0 20px; padding-left: 20px; display: grid; gap: 8px; font-size: 17px; line-height: 1.5; }
+.speed-fine { margin: 0; font-size: 14px; color: var(--ink-2); }
+@media (min-width: 1100px) {
+  .speed { grid-template-columns: 1fr 1fr; column-gap: var(--gap-m); }
+  .speed-head, .speed-notes { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .speed .sbar::before { transition: transform 1.1s var(--ease); }
+  .speed:not(.in) .sbar::before { transform: scaleX(0); }
+}

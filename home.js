@@ -56,6 +56,7 @@
   const seen = new IntersectionObserver((list) => list.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add("in"); seen.unobserve(en.target); }
   }), { threshold: 0.2 });
+  const sp = document.getElementById("speed"); if (sp) (reduce ? sp.classList.add("in") : seen.observe(sp));
   document.querySelectorAll("[data-reveal]").forEach((el) => (reduce ? el.classList.add("in") : seen.observe(el)));
 
   // 4. Count the coach numbers once.
